@@ -1,0 +1,199 @@
+Tools:
+- explain_topic: Create a structured explanation outline for a topic.
+- create_study_plan: Create a day-by-day study plan. days is clamped between 1 and 14.
+- generate_revision_checklist: Generate a short checklist for reviewing a topic.
+
+Resources:
+- project://course-outline
+- project://status
+
+project://course-outline -> Core modules: AI foundations, APIs, backend, database, RAG, agents, MCP, deployment.
+
+=== create_study_plan(topic='MCP', days=3) ===
+isError: False
+{
+  "ok": true,
+  "topic": "MCP",
+  "requested_days": 3,
+  "days": 3,
+  "warning": null,
+  "plan": [
+    {
+      "day": 1,
+      "focus": "Study part 1 of 3 of MCP",
+      "task": "Review MCP for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 2,
+      "focus": "Study part 2 of 3 of MCP",
+      "task": "Review MCP for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 3,
+      "focus": "Study part 3 of 3 of MCP",
+      "task": "Review MCP for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    }
+  ]
+}
+
+=== generate_revision_checklist(topic='SQL joins') ===
+isError: False
+{
+  "ok": true,
+  "topic": "SQL joins",
+  "checklist": [
+    "Define SQL joins in your own words.",
+    "List the main components of SQL joins.",
+    "Explain one practical use case for SQL joins.",
+    "Identify two common mistakes related to SQL joins.",
+    "Create one mini example using SQL joins."
+  ]
+}
+
+=== explain_topic(topic='RAG', level='expert')  # unknown level ===
+isError: False
+{
+  "ok": true,
+  "topic": "RAG",
+  "level": "beginner",
+  "warning": "Unknown level 'expert', so 'beginner' was used.",
+  "outline": [
+    {
+      "section": "Definition",
+      "goal": "What is RAG, in one sentence?"
+    },
+    {
+      "section": "Simple explanation",
+      "goal": "Explain RAG with an analogy."
+    },
+    {
+      "section": "Practical example",
+      "goal": "Show RAG used in a real case."
+    },
+    {
+      "section": "Common mistakes",
+      "goal": "List typical errors with RAG."
+    },
+    {
+      "section": "Short summary",
+      "goal": "Recap the 3 key ideas."
+    }
+  ]
+}
+
+=== create_study_plan(topic='Docker', days=50)  # clamped to 14 ===
+isError: False
+{
+  "ok": true,
+  "topic": "Docker",
+  "requested_days": 50,
+  "days": 14,
+  "warning": "Days was too high (50), so it was changed to 14.",
+  "plan": [
+    {
+      "day": 1,
+      "focus": "Study part 1 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 2,
+      "focus": "Study part 2 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 3,
+      "focus": "Study part 3 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 4,
+      "focus": "Study part 4 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 5,
+      "focus": "Study part 5 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 6,
+      "focus": "Study part 6 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 7,
+      "focus": "Study part 7 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 8,
+      "focus": "Study part 8 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 9,
+      "focus": "Study part 9 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 10,
+      "focus": "Study part 10 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 11,
+      "focus": "Study part 11 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 12,
+      "focus": "Study part 12 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 13,
+      "focus": "Study part 13 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    },
+    {
+      "day": 14,
+      "focus": "Study part 14 of 14 of Docker",
+      "task": "Review Docker for 45 minutes.",
+      "practice": "Write 5 key points and answer 3 questions."
+    }
+  ]
+}
+
+=== FAILURE 1 - explain_topic(topic='   ')  # empty topic ===
+isError: False
+{
+  "ok": false,
+  "error": {
+    "code": "EMPTY_TOPIC",
+    "message": "Topic cannot be empty. Please give a subject, e.g. 'SQL joins'.",
+    "field": "topic"
+  }
+}
+
+=== FAILURE 2 - create_study_plan(topic='MCP', days='abc')  # wrong type ===
+isError: True
+Error executing tool create_study_plan: 1 validation error for create_study_planArguments
+days
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='abc', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing

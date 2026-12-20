@@ -1,0 +1,28 @@
+Server tools: ['explain_topic', 'create_study_plan', 'generate_revision_checklist']
+
+--- User: Create a 3-day plan to learn MCP.
+Decision : {"tool_name": "create_study_plan", "arguments": {"topic": "MCP", "days": 3}}
+Validated, called: create_study_plan
+Result   : {"ok": true, "topic": "MCP", "requested_days": 3, "days": 3, "warning": null, "plan": [{"day": 1, "focus": "Study part 1 of 3 of MCP", "task": "Review MCP for 45 minutes.", "practice": "Write 5 key points and answer 3 questions."}, {"day": 2, "focus": "Study part 2 of 3 of MCP", "task": "Review MCP  ...
+
+--- User: Explain MCP to a beginner.
+Decision : {"tool_name": "explain_topic", "arguments": {"topic": "MCP", "level": "beginner"}}
+Validated, called: explain_topic
+Result   : {"ok": true, "topic": "MCP", "level": "beginner", "warning": null, "outline": [{"section": "Definition", "goal": "What is MCP, in one sentence?"}, {"section": "Simple explanation", "goal": "Explain MCP with an analogy."}, {"section": "Practical example", "goal": "Show MCP used in a real case."}, {"s ...
+
+--- User: Make a revision checklist for FastAPI.
+Decision : {"tool_name": "generate_revision_checklist", "arguments": {"topic": "FastAPI"}}
+Validated, called: generate_revision_checklist
+Result   : {"ok": true, "topic": "FastAPI", "checklist": ["Define FastAPI in your own words.", "List the main components of FastAPI.", "Explain one practical use case for FastAPI.", "Identify two common mistakes related to FastAPI.", "Create one mini example using FastAPI."]} ...
+
+--- Forced bad decision: forbidden tool
+Decision : {"tool_name": "delete_all_files", "arguments": {"path": "/"}}
+REJECTED before calling MCP: Tool not allowed: 'delete_all_files'
+
+--- Forced bad decision: missing topic
+Decision : {"tool_name": "create_study_plan", "arguments": {"days": 3}}
+REJECTED before calling MCP: create_study_plan requires: ['topic']
+
+--- Forced bad decision: wrong type for days
+Decision : {"tool_name": "create_study_plan", "arguments": {"topic": "MCP", "days": "three"}}
+REJECTED before calling MCP: Argument 'days' must be int.
